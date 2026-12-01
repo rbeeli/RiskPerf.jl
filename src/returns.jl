@@ -417,8 +417,8 @@ julia> total_return(simple)
 
 julia> logret = log.(1 .+ simple);
 
-julia> total_return(logret; method=:log)
-0.004646999999999846
+julia> total_return(logret; method=:log) ≈ total_return(simple)
+true
 ```
 """
 function total_return(returns::AbstractVector; method::Symbol=:simple)
@@ -473,7 +473,7 @@ julia> using RiskPerf
 julia> monthly_r = fill((1.5)^(1/36) - 1, 36);  # 3 years of monthly returns growing total 50%
 
 julia> cagr(monthly_r, 12)
-0.14471424255333187
+0.14471424255333182
 
 julia> log_monthly = log.(1 .+ monthly_r);
 

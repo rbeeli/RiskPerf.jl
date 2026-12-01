@@ -1,8 +1,9 @@
 using Pkg
 
 cd(@__DIR__)
+# docs/Project.toml takes RiskPerf from the repository itself (`[sources]`), so the build never
+# edits the environment's tracked files.
 Pkg.activate(".")
-Pkg.develop(; path=joinpath(@__DIR__, ".."))
 Pkg.instantiate()
 
 using Documenter: Documenter
@@ -52,7 +53,10 @@ deployment = deploy_decision()
 
 Documenter.makedocs(
     sitename="RiskPerf.jl",
+    repo=Documenter.Remotes.GitHub("rbeeli", "RiskPerf.jl"),
     modules=[RiskPerf],
+    # The manual documents the public API; internal helpers keep their docstrings for developers.
+    checkdocs=:exports,
     format=DocumenterVitepress.MarkdownVitepress(;
         repo=DOCS_REPO,
         devurl="dev",

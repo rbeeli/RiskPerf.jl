@@ -4,6 +4,9 @@ DocumenterVitepress = "4710194d-e776-4893-9690-8d956a29c365"
 NodeJS = "2bd173c7-0d6d-553b-b6af-13a54713934c"
 RiskPerf = "9166ba07-fd5b-44b6-9936-7aa4238d27f8"
 
+[sources]
+RiskPerf = {path = ".."}
+
 [compat]
 Documenter = "1"
 DocumenterVitepress = "0.2.4"
